@@ -66,6 +66,13 @@ let activeTip=null;function closeTip(){const box=$('tip');box.hidden=true;if(act
 document.addEventListener('click',e=>{const btn=e.target.closest('.help');if(btn){e.preventDefault();if(activeTip===btn&&!$('tip').hidden){closeTip();return;}closeTip();const box=$('tip');box.textContent=btn.dataset.tip;box.hidden=false;btn.setAttribute('aria-controls','tip');btn.setAttribute('aria-expanded','true');activeTip=btn;btn.parentElement.insertAdjacentElement('afterend',box);}else if(!e.target.closest('#tip'))closeTip();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTip();});
 $('results').addEventListener('click',e=>{const btn=e.target.closest('[data-detail]');if(!btn)return;const target=$('detail-'+btn.dataset.detail);if(target){target.open=true;target.scrollIntoView({behavior:'smooth',block:'start'});target.querySelector('summary').focus({preventScroll:true});}});
+const mobileMenuToggle=$('mobileMenuToggle'),mobileHeader=document.querySelector('.header');
+function closeMobileMenu(){mobileHeader.classList.remove('mobile-open');mobileMenuToggle.setAttribute('aria-expanded','false');}
+mobileMenuToggle.addEventListener('click',()=>{const open=mobileHeader.classList.toggle('mobile-open');mobileMenuToggle.setAttribute('aria-expanded',String(open));});
+document.querySelector('.main-nav').addEventListener('click',e=>{if(e.target.closest('a,button'))closeMobileMenu();});
+document.addEventListener('click',e=>{if(!e.target.closest('.header'))closeMobileMenu();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMobileMenu();});
+window.addEventListener('resize',()=>{if(window.innerWidth>850)closeMobileMenu();});
 for(const a of document.querySelectorAll('.main-nav a'))a.addEventListener('click',()=>{const target=document.querySelector(a.getAttribute('href'));if(target)target.open=true;});
 function printable(data){return window.buildTaxReport(data,p,{fmt,rub,months,vatLabel});}
 $('exportPdf').addEventListener('click',async()=>{const data=collect();if(!data){$('pdfStatus').textContent='Проверьте исходные данные перед выгрузкой.';$('results').scrollIntoView({behavior:'smooth',block:'start'});return;}const button=$('exportPdf');button.disabled=true;$('pdfStatus').textContent='Подготавливаем PDF…';try{await window.downloadTaxPdf(printable(data),p.year);$('pdfStatus').textContent='Загрузка PDF началась. Проверьте папку загрузок браузера.';}catch(error){console.error(error);$('pdfStatus').textContent='Не удалось создать PDF. Попробуйте ещё раз.';}finally{button.disabled=false;}});

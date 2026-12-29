@@ -181,3 +181,29 @@ dialog#settingsDialog{border:1px solid #d6c6b1;border-radius:14px;background:#ff
 .result-card.result-best{background:#e5f0e5;border-color:#85ad88}
 .result-card.result-best summary{color:#244f2e}
 .result-best-badge{display:inline-block;margin-left:8px;color:#315d3b;font-size:12px;font-weight:650}
+
+/* Компактная навигация и заголовки только для мобильных экранов. */
+.mobile-menu-toggle,.mobile-section-nav,.mobile-back-link{display:none}
+@media(max-width:850px){
+ header{padding:7px 0}
+ .header{gap:6px 10px;justify-content:space-between}
+ .brand{flex:1 1 0;min-width:0;white-space:normal;flex-wrap:wrap;gap:2px 6px}
+ .brand strong,.brand strong+strong{font-size:clamp(11px,3vw,15px);line-height:1.2}
+ .brand strong+strong{gap:6px}
+ .mobile-menu-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:7px 11px;border:1px solid #d5c6b3;border-radius:8px;background:#fffaf2;color:#684313;font:600 14px/1.2 system-ui,sans-serif;cursor:pointer}
+ .main-nav,.header-actions{display:none}
+ .header.mobile-open .main-nav{display:flex;flex-direction:column;align-items:stretch;gap:0;order:3;flex-basis:100%;margin:4px 0 0}
+ .header.mobile-open .main-nav a,.header.mobile-open .main-nav button{display:block;text-align:left;padding:10px 4px;min-height:42px}
+ .header.mobile-open .header-actions{display:flex;align-items:flex-start;order:4;flex-basis:100%;padding-bottom:4px}
+ .header.mobile-open .header-actions .export-button{min-height:42px}
+ .hero h1{font-size:clamp(24px,6vw,30px)}
+ .panel h2,.results h3,.results .chart h3,.info summary,.settings-header h2{font-size:24px}
+ .heading{gap:10px;margin-bottom:16px}
+ .mobile-section-nav{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+ .mobile-section-nav a,.mobile-back-link{color:#684313;font-size:14px;font-weight:650;text-decoration:none}
+ .mobile-section-nav a{display:inline-flex;align-items:center;min-height:42px;padding:8px 12px;border:1px solid #d8c6b1;border-radius:8px;background:#fffaf2}
+ .mobile-section-nav a:last-child{background:#eee3d4}
+ .mobile-back-link{display:inline-flex;align-items:center;min-height:40px;margin:-8px 0 8px}
+ #businessData,#comparison,.info{scroll-margin-top:85px}
+}
+@media(max-width:360px){.hero h1{font-size:24px}.panel h2,.results h3,.results .chart h3,.info summary{font-size:22px}.mobile-section-nav{gap:6px}.mobile-section-nav a{font-size:13px;padding:8px 9px}}
