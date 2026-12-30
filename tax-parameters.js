@@ -11,7 +11,7 @@ globalThis.TAX_PARAMETERS = {
  ipTotalMax: 379208, ausnInjury: 2959, deductionWithEmployees: .5,
  deductionWithoutEmployees: 1,
  npdLimit: 2400000, npdIndividuals: .04, npdBusiness: .06, npdBonusIndividuals: .01, npdBonusBusiness: .02, npdBonusLimit: 10000,
- patentLimit: 20000000, patentEmployees: 15, farmShareLimit: 70,
+ patentLimit: 20000000, patentEmployees: 15, farmShareLimit: 70, farmVatExemption: 60000000, farmRateMax: .06,
  payrollStandard: .30, payrollAbove: .151, payrollLimit: 2979000,
  payrollMrot: 27093, payrollMrotFactor: 1.5, payrollMsp: .15, payrollManufacturing: .076,
  incomeTax: [{limit:2400000,rate:.13},{limit:5000000,rate:.15},{limit:20000000,rate:.18},{limit:50000000,rate:.20},{limit:null,rate:.22}]
