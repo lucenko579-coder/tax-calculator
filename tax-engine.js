@@ -52,6 +52,18 @@
   if(injury==null)return [['Взносы за работников без травматизма',null],['Взносы на травматизм',null],['Прочие постоянные расходы без НДС',other]];
   return [['Взносы за работников без травматизма',total-injury],['Взносы на травматизм',injury],['Прочие постоянные расходы без НДС',other]];
  }
+  // Справочная детализация покупок: входной НДС и сумма вычета — разные показатели.
+  function expenseVatRows(row,data,p,kind){
+   const variable=kind==='variable', title=variable?'Переменные':'Постоянные';
+   const gross=variable?data.variable*data.variableShare/100:(data.fixed-data.employeeContributions)*data.fixedShare/100;
+   const mix=data.vatMix, prefix=variable?'variable':'fixed';
+   const goods=mix?(mix[prefix+'Goods']||0):0,low=mix?(mix[prefix+'Low']||0):0,high=mix?(mix[prefix+'High']||0):0;
+   const part=(amount,rate)=>amount*rate/(1+rate);
+   const embedded=part(gross-goods-low-high,p.vatStandard)+part(goods,p.vatGoods)+part(low,p.vatInputLow??.05)+part(high,p.vatInputHigh??.07);
+   const cost=variable?row.variableVat:row.fixedVat;
+   const credit=Math.abs(gross-cost)<1e-8?0:gross-cost;
+   return [[title+' расходы по покупкам с НДС: исходная сумма (справочно)',gross,'expense-info'],['В том числе входящий НДС в исходной сумме (справочно)',embedded,'expense-info'],['Из него НДС к вычету (справочно)',credit,'expense-info'],[title+' расходы по покупкам с НДС после вычета',cost]];
+  }
  function bestSummary(rows,data,p){
   const available=rows.filter(r=>!r.reason),best=available.reduce((a,b)=>!a||b.profit>a.profit?b:a,null);
   if(!best)return null;
@@ -150,5 +162,5 @@
   }
   return out;
  }
- root.TaxEngine={calc,derived,progressive,payroll,bestSummary,ausnMonthly,osnoRolling,directorMinimum,fixedNoBreakdown,vatDetailBreakdown};if(typeof module!=='undefined')module.exports=root.TaxEngine;
+  root.TaxEngine={calc,derived,progressive,payroll,bestSummary,ausnMonthly,osnoRolling,directorMinimum,fixedNoBreakdown,vatDetailBreakdown,expenseVatRows};if(typeof module!=='undefined')module.exports=root.TaxEngine;
 })(globalThis);

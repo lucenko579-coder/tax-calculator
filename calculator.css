@@ -238,3 +238,5 @@ dialog#settingsDialog{border:1px solid #d6c6b1;border-radius:14px;background:#ff
 .result-card .fixed-note{margin:8px 0 10px 18px;font-size:12px;color:#75695e;line-height:1.45}
 
 .tip{white-space:pre-line}.result-card .detail .tip{display:block;padding:12px;border:0;color:#fff;font-weight:400}
+
+.result-card .expense-info .detail-name{padding-left:18px;color:#75695e}.result-card .expense-info .detail-amount,.result-card .expense-info .detail-percent{color:#75695e}
